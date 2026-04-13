@@ -1,0 +1,51 @@
+<div class="library-container" #libraryContainer>
+  <div class="search-bar" #searchBar>
+    <input type="text" [(ngModel)]="searchQuery" (input)="filterScripts()" placeholder="Search scripts..." />
+  </div>
+
+  <div class="script-grid">
+    <div class="script-card" 
+         #scriptCardRef
+         *ngFor="let script of paginatedScripts" 
+         [class.active]="expandedScriptId === script.id"
+         (click)="selectScript(script)">
+      
+      <div class="card-header">
+        <div class="script-info">
+          <h3>{{ script.name }}</h3>
+          <p>{{ script.description }}</p>
+        </div>
+        <button class="expand-btn" 
+                [class.expanded]="expandedScriptId === script.id">
+          ▼
+        </button>
+      </div>
+
+      <div class="card-details" *ngIf="expandedScriptId === script.id">
+        <div class="badges" *ngIf="script.params.length > 0">
+          <span class="badge" *ngFor="let param of script.params">
+            {{ param.name }}
+          </span>
+        </div>
+        <div *ngIf="script.params.length === 0" class="no-params">
+          No parameters
+        </div>
+      </div>
+    </div>
+    
+    <div *ngIf="filteredScripts.length === 0" class="no-results">
+      No scripts found.
+    </div>
+  </div>
+
+  <!-- Pagination always rendered so it occupies zone 3, hidden if only 1 page -->
+  <div class="pagination" [class.hidden]="totalPages <= 1" #paginationBar>
+    <div class="page-info">
+      Page {{ currentPage }} of {{ totalPages }}
+    </div>
+    <div class="page-controls">
+      <button class="page-btn" (click)="prevPage()" [disabled]="currentPage === 1">← Prev</button>
+      <button class="page-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">Next →</button>
+    </div>
+  </div>
+</div>

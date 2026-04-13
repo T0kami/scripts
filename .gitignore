@@ -1,0 +1,38 @@
+# Dependency directories
+node_modules/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+.history/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Vagrant
+.vagrant/
+
+# Agent and project artifacts
+.gemini/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backend specific (if any build folders appear)
+backend/node_modules/
+
+# Frontend specific (dist is usually ignored in frontend/.gitignore but good to have here too)
+frontend/dist/
+frontend/.angular/

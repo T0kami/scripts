@@ -1,0 +1,38 @@
+<div class="runner-container glass-panel" *ngIf="script">
+  <div class="header">
+    <h2>Run: {{ script.name }}</h2>
+    <p>{{ script.description }}</p>
+  </div>
+
+  <div class="form-container">
+    <div class="form-group">
+      <label for="serverInput">Target Server <span class="required">*</span></label>
+      <input type="text" id="serverInput" [(ngModel)]="serverName" placeholder="e.g. SRV-01" />
+    </div>
+
+    <div class="form-group" *ngFor="let param of script.params">
+      <label [for]="param.name">{{ param.name }}</label>
+      <input type="text" [id]="param.name" [(ngModel)]="paramsInput[param.name]" [placeholder]="param.description" />
+    </div>
+
+    <button class="btn-run" [disabled]="!serverName || isExecuting" (click)="runScript()">
+      {{ isExecuting ? 'Running...' : 'Execute Script' }}
+    </button>
+  </div>
+
+  <div class="results-panel" *ngIf="executionResult">
+    <h3>Execution Result</h3>
+    <div class="status-bar" [ngClass]="{'success': executionResult.exitCode === 0, 'error': executionResult.exitCode !== 0}">
+      Exit Code: {{ executionResult.exitCode }}
+      <span *ngIf="executionResult.error" class="error-msg"> - {{ executionResult.error }}</span>
+    </div>
+    
+    <div class="terminal-output" *ngIf="executionResult.stdout || executionResult.stderr">
+      <pre class="stdout" *ngIf="executionResult.stdout">{{ executionResult.stdout }}</pre>
+      <pre class="stderr" *ngIf="executionResult.stderr">{{ executionResult.stderr }}</pre>
+    </div>
+  </div>
+</div>
+<div class="placeholder" *ngIf="!script">
+  Select a script from the library to configure and run it.
+</div>
